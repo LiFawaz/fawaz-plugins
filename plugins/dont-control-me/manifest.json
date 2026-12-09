@@ -1,0 +1,20 @@
+{
+    "format": 1,
+    "id": "com.viciouscal.dontcontrolme",
+    "name": "DontControlMe",
+    "description": "Automatically reconnects if disconnected, pulls you back if moved by someone else, and removes server mute/deafen.",
+    "author": "Li Fawaz",
+    "icon": "PhoneCallIcon",
+    "version": "1.0.0",
+    "dependencies": {
+        "valenced.api": {
+            "version": ">=1 <2"
+        },
+        "discord": {
+            "version": "*"
+        }
+    },
+    "dist": {
+        "script": "index.js"
+    }
+}

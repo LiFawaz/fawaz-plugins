@@ -5,7 +5,7 @@
   "plugins": {
     "com.lifawaz.vc-follow": {
       "name": "VC Follow",
-      "description": "Follow a user across any server or DM call, wait for full VCs, prevent being moved/disconnected, and toggle from User Profile menu or /vcf.",
+      "description": "Follow a user between voice channels, with lighter background checks for mobile devices.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
         "latest": "1.4.0"
@@ -39,8 +39,8 @@
         },
         "1.4.0": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.0.zip",
-          "sha256": "81be8142a9f3352b7a4d28f352bce6fc7e623af8",
-          "size": 7442,
+          "sha256": "912d504b20333b5b26d0c9a247765949f27881af370613238ac23e05dbce9401",
+          "size": 6699,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -199,8 +199,8 @@
       "versions": {
         "1.0.0": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.0.zip",
-          "sha256": "726ff32aea985d7901cc8a06d49532006398f509",
-          "size": 3613,
+          "sha256": "0f7e60690fdc931d4fdfe7825072053760d84b8f7db8e2934f1019388e2b1b6b",
+          "size": 3652,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -222,7 +222,7 @@
       "versions": {
         "1.0.0": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.0.zip",
-          "sha256": "693387a29b791434e09266c59f159e1e80a672f0",
+          "sha256": "d493efe79064327b63272c9c0b736b27e8ac94a48a8992711edc5e6de7a4913d",
           "size": 3462,
           "dependencies": {
             "valenced.api": {
