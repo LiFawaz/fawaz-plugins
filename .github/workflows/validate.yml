@@ -1,8 +1,6 @@
 name: Validate plugin repository
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
 
@@ -22,9 +20,8 @@ jobs:
           node-version: "22"
       - name: Validate index, checksums, manifests and ZIP files
         run: python scripts/validate_repo.py
-      - name: Check VC Follow JavaScript syntax
-        run: node --check plugins/vc-follow/js/index.js
-      - name: Check voice downloader JavaScript syntax
-        run: node --check plugins/voice-message-downloader/js/index.js
+      - name: Check JavaScript syntax
+        run: |
+          find plugins -type f -path '*/js/index.js' -print0 | xargs -0 -r -n1 node --check
       - name: Test voice downloader settings and save flow
         run: node tests/voice-downloader-smoke.cjs

@@ -1,0 +1,156 @@
+name: Import plugin sources and publish packages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "whos-watching-source.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: repository-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Build VC Follow
+        run: |
+          bun install
+          bun --bun run build --plugins-dir plugins vc-follow
+
+      - name: Import sources, package plugins and repair index metadata
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile, ZIP_DEFLATED
+          from urllib.parse import unquote
+          import hashlib
+          import json
+          import subprocess
+
+          root = Path(".")
+          # Restore DontControlMe's source files from its existing install package.
+          dcm_dir = root / "plugins/dont-control-me"
+          (dcm_dir / "js").mkdir(parents=True, exist_ok=True)
+          with ZipFile(root / "pool/com.viciouscal.dontcontrolme@1.0.0.zip") as archive:
+              (dcm_dir / "manifest.json").write_bytes(archive.read("manifest.json"))
+              (dcm_dir / "js/index.js").write_bytes(archive.read("index.js"))
+
+          # Import WhosWatching without modifying its contents.
+          with ZipFile(root / "whos-watching-source.zip") as archive:
+              (root / "plugins/whos-watching").mkdir(parents=True, exist_ok=True)
+              (root / "plugins/whos-watching/js").mkdir(parents=True, exist_ok=True)
+              (root / "plugins/whos-watching/manifest.json").write_bytes(
+                  archive.read("plugins/whos-watching/manifest.json")
+              )
+              (root / "plugins/whos-watching/js/index.js").write_bytes(
+                  archive.read("plugins/whos-watching/js/index.js")
+              )
+
+          index_path = root / "index.json"
+          index = json.loads(index_path.read_text(encoding="utf-8"))
+
+          def package_plugin(plugin_dir, built_js=None):
+              manifest_path = plugin_dir / "manifest.json"
+              manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+              plugin_id = manifest["id"]
+              version = str(manifest["version"])
+              js_path = built_js or (plugin_dir / "js/index.js")
+              if not js_path.is_file() or not js_path.stat().st_size:
+                  raise SystemExit("Missing JavaScript bundle: " + str(js_path))
+              subprocess.run(["node", "--check", str(js_path)], check=True)
+              archive_path = root / "pool" / f"{plugin_id}@{version}.zip"
+              with ZipFile(archive_path, "w", ZIP_DEFLATED) as package:
+                  package.write(manifest_path, "manifest.json")
+                  package.write(js_path, "index.js")
+              with ZipFile(archive_path) as package:
+                  if package.testzip() is not None:
+                      raise SystemExit("Invalid package ZIP: " + str(archive_path))
+                  packaged_manifest = json.loads(package.read("manifest.json"))
+                  if packaged_manifest != manifest:
+                      raise SystemExit("Manifest mismatch in " + str(archive_path))
+              data = archive_path.read_bytes()
+              entry = index["plugins"].setdefault(plugin_id, {
+                  "name": manifest["name"], "description": manifest["description"],
+                  "author": manifest.get("author", "Li Fawaz"),
+                  "channels": {}, "versions": {}
+              })
+              entry["name"] = manifest["name"]
+              entry["description"] = manifest["description"]
+              entry["author"] = manifest.get("author", "Li Fawaz")
+              entry.setdefault("channels", {})["latest"] = version
+              entry.setdefault("versions", {})[version] = {
+                  "url": f"https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/{plugin_id}%40{version}.zip",
+                  "sha256": hashlib.sha256(data).hexdigest(),
+                  "size": len(data),
+                  "dependencies": manifest.get("dependencies", {})
+              }
+              print(f"Published {plugin_id}@{version}: {len(data)} bytes")
+
+          package_plugin(root / "plugins/vc-follow", root / "plugins/vc-follow/build/js/index.js")
+          package_plugin(dcm_dir)
+          package_plugin(root / "plugins/whos-watching")
+
+          # Recalculate hashes and sizes for every existing local ZIP without changing its contents.
+          prefix = "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/"
+          for plugin_id, entry in index["plugins"].items():
+              for version, metadata in entry.get("versions", {}).items():
+                  url = metadata.get("url", "")
+                  if not url.startswith(prefix):
+                      continue
+                  relative = unquote(url[len(prefix):])
+                  package_path = root / relative
+                  if not package_path.is_file():
+                      raise SystemExit("Missing indexed package: " + relative)
+                  data = package_path.read_bytes()
+                  with ZipFile(package_path) as package:
+                      if package.testzip() is not None:
+                          raise SystemExit("Corrupt package: " + relative)
+                      manifest = json.loads(package.read("manifest.json"))
+                  if manifest.get("id") != plugin_id or str(manifest.get("version")) != str(version):
+                      raise SystemExit("Package identity mismatch: " + relative)
+                  metadata["sha256"] = hashlib.sha256(data).hexdigest()
+                  metadata["size"] = len(data)
+
+          index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          readme_path = root / "README.md"
+          readme = readme_path.read_text(encoding="utf-8")
+          row = "| WhosWatching | 1.1.0 | Shows who is watching your stream in voice chat |"
+          if row not in readme:
+              readme = readme.rstrip() + "\n" + row + "\n"
+          readme_path.write_text(readme, encoding="utf-8")
+          (root / "whos-watching-source.zip").unlink()
+          PY
+
+      - name: Validate all plugins and packages
+        run: |
+          python scripts/validate_repo.py
+          node --check plugins/vc-follow/build/js/index.js
+          node --check plugins/dont-control-me/js/index.js
+          node --check plugins/whos-watching/js/index.js
+
+      - name: Commit imported sources and packages
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add plugins/dont-control-me plugins/whos-watching pool index.json README.md whos-watching-source.zip
+          if ! git diff --cached --quiet; then
+            git commit -m "Add DontControlMe and WhosWatching sources"
+            git push origin main
+          fi

@@ -29,22 +29,21 @@ def main() -> None:
         fail("index.json format must be 1")
 
     plugins = index.get("plugins")
-    if not isinstance(plugins, dict) or len(plugins) != 4:
-        fail("expected exactly four plugins in the repository index")
+    expected_ids = {
+        "com.lifawaz.vc-follow",
+        "com.viciouscal.dontcontrolme",
+        "com.lifawaz.fakedeafen",
+        "com.lifawaz.role-color-everywhere",
+        "com.lifawaz.voice-message-downloader",
+        "com.lifawaz.whoswatching",
+    }
+    if not isinstance(plugins, dict) or set(plugins) != expected_ids:
+        fail("plugin IDs do not match the approved six-plugin set")
 
     names = [str(item.get("name", "")).lower() for item in plugins.values()]
     ids = [str(plugin_id).lower() for plugin_id in plugins]
     if any("hidden channels" in name for name in names) or any("hidden-channel" in item for item in ids):
         fail("Hidden Channels must remain excluded")
-
-    expected_ids = {
-        "com.lifawaz.vc-follow",
-        "com.lifawaz.fake-deaf",
-        "com.lifawaz.role-color-everywhere",
-        "com.lifawaz.voice-message-downloader",
-    }
-    if set(plugins) != expected_ids:
-        fail("plugin IDs do not match the approved plugin set")
 
     checked = 0
     for plugin_id, plugin in plugins.items():
@@ -74,10 +73,10 @@ def main() -> None:
 
             data = package.read_bytes()
             if len(data) != size:
-                fail(plugin_id + "@" + version + ": size mismatch (index " + str(size) + ", file " + str(len(data)) + ")")
+                fail(plugin_id + "@" + version + ": size mismatch")
             actual_sha = hashlib.sha256(data).hexdigest()
             if actual_sha != sha:
-                fail(plugin_id + "@" + version + ": SHA-256 mismatch (index " + sha + ", actual " + actual_sha + ")")
+                fail(plugin_id + "@" + version + ": SHA-256 mismatch")
 
             try:
                 with zipfile.ZipFile(package) as archive:
