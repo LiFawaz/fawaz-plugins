@@ -57,15 +57,17 @@
         "latest": "1.0.9"
       },
       "versions": {
-        "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.9.zip",
-        "sha256": "fdb7fc66d26ac568c8f7e900d1878a2152dcc48a439bc5aceb3ede4e7bb848dc",
-        "size": 19594,
-        "dependencies": {
-          "valenced.api": {
-            "version": ">=1 <2"
-          },
-          "discord": {
-            "version": "*"
+        "1.0.9": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.9.zip",
+          "sha256": "fdb7fc66d26ac568c8f7e900d1878a2152dcc48a439bc5aceb3ede4e7bb848dc",
+          "size": 19594,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
           }
         }
       }
