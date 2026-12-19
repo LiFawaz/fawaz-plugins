@@ -19,6 +19,6 @@ Source code: https://github.com/LiFawaz/fawaz-plugins
 | Role Color Everywhere | 1.1.7 |
 | VC Follow | 1.4.5 |
 | Video Voice Message | 2.2.41 |
-| Voice Message Downloader | 1.0.8 |
+| Voice Message Downloader | 1.0.9 |
 | WhosWatching | 1.1.0 |
 | DontControlMe | 1.0.5 |

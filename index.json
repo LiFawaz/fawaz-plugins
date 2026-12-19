@@ -54,20 +54,18 @@
       "description": "Downloads Discord voice messages directly into a folder selected once in Android Files.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
-        "latest": "1.0.8"
+        "latest": "1.0.9"
       },
       "versions": {
-        "1.0.8": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.8.zip",
-          "sha256": "45da4b7954f44649db5169c0fefd58214de271ac6feae97eb1f6394696f7ff8b",
-          "size": 19728,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
+        "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.9.zip",
+        "sha256": "fdb7fc66d26ac568c8f7e900d1878a2152dcc48a439bc5aceb3ede4e7bb848dc",
+        "size": 19594,
+        "dependencies": {
+          "valenced.api": {
+            "version": ">=1 <2"
+          },
+          "discord": {
+            "version": "*"
           }
         }
       }
