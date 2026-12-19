@@ -5,10 +5,10 @@
   "plugins": {
     "com.lifawaz.vc-follow": {
       "name": "VC Follow",
-      "description": "Follow a user between voice channels, with lighter background checks for mobile devices.",
+      "description": "Follow a user across any server or DM call, wait for full VCs, prevent being moved/disconnected, and toggle from User Profile menu or /vcf.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
-        "latest": "1.4.0"
+        "latest": "1.4.5"
       },
       "versions": {
         "1.0.23": {
@@ -41,6 +41,19 @@
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.0.zip",
           "sha256": "912d504b20333b5b26d0c9a247765949f27881af370613238ac23e05dbce9401",
           "size": 6699,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.4.5": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.5.zip",
+          "sha256": "d17669e097d8d21444cad1c77c8b6dc29bf87fb23819df85e90d50ff5647f482",
+          "size": 7640,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
@@ -194,12 +207,25 @@
       "description": "Automatically reconnects if disconnected, pulls you back if moved by someone else, and removes server mute/deafen.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.5"
       },
       "versions": {
         "1.0.0": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.0.zip",
           "sha256": "0f7e60690fdc931d4fdfe7825072053760d84b8f7db8e2934f1019388e2b1b6b",
+          "size": 3652,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.5": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.5.zip",
+          "sha256": "ac0e1a96320f965f1f97b05f708a7cf2d6a91ba61e0e5f374d3283d4516ec57e",
           "size": 3652,
           "dependencies": {
             "valenced.api": {
@@ -217,13 +243,72 @@
       "description": "Compact headphones button in the VC bar (between Video & Mute) to fake deafen & mute while still hearing everything.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
-        "latest": "1.0.0"
+        "latest": "1.0.6"
       },
       "versions": {
         "1.0.0": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.0.zip",
           "sha256": "d493efe79064327b63272c9c0b736b27e8ac94a48a8992711edc5e6de7a4913d",
           "size": 3462,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        },
+        "1.0.6": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.6.zip",
+          "sha256": "4f61f4fb42f785479946b089b1b8654ecd6571d55fdd1017fc544aff48e33190",
+          "size": 3482,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "com.lifawaz.pull": {
+      "name": "Pull",
+      "description": "Pull multiple users into your VC together, keep them pulled when you switch VCs, wait for full VCs, and toggle from Profile menu or /pull & /unpull.",
+      "author": "Li Fawaz (https://github.com/LiFawaz)",
+      "channels": {
+        "latest": "1.1.0"
+      },
+      "versions": {
+        "1.1.0": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.pull%401.1.0.zip",
+          "sha256": "ebffca2a16aa1110f591340236c97889e899808b4ca4a7d14400b51f972cba14",
+          "size": 6809,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
+    },
+    "com.lifawaz.whoswatching": {
+      "name": "WhosWatching",
+      "description": "Shows a compact overlapping avatar pill in VC for everyone watching your stream; tap to see the list and open profiles.",
+      "author": "Li Fawaz (https://github.com/LiFawaz)",
+      "channels": {
+        "latest": "1.1.0"
+      },
+      "versions": {
+        "1.1.0": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.whoswatching%401.1.0.zip",
+          "sha256": "90a434e15bf3162df365a4ab9030174bcbcd0aadde2d5bcceb5ad6e2d396370f",
+          "size": 4738,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"

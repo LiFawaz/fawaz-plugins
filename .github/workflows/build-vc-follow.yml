@@ -1,91 +1,52 @@
-name: Build VC Follow
+name: Validate and publish prebuilt JS plugin packages
 
 on:
   push:
     branches: [main]
     paths:
-      - "plugins/vc-follow/**"
+      - "pool/**"
+      - "index.json"
+      - "scripts/validate_repo.py"
+      - ".github/workflows/build-vc-follow.yml"
   workflow_dispatch:
 
 permissions:
-  contents: write
-
-concurrency:
-  group: repository-publish
-  cancel-in-progress: false
+  contents: read
 
 jobs:
-  build:
+  validate-and-publish:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
-      - name: Set up Bun
-        uses: oven-sh/setup-bun@v2
-      - name: Install dependencies
-        run: bun install
-      - name: Build VC Follow
-        run: bun --bun run build --plugins-dir plugins vc-follow
-      - name: Package and update the repository index
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          from zipfile import ZipFile, ZIP_DEFLATED
-          import hashlib, json, subprocess
-          root = Path(".")
-          plugin_dir = root / "plugins/vc-follow"
-          manifest = json.loads((plugin_dir / "manifest.json").read_text(encoding="utf-8"))
-          plugin_id, version = manifest["id"], str(manifest["version"])
-          if plugin_id != "com.lifawaz.vc-follow":
-              raise SystemExit("This workflow only publishes VC Follow.")
-          built_js = plugin_dir / "build/js/index.js"
-          if not built_js.is_file() or not built_js.stat().st_size:
-              raise SystemExit("The Valenced build did not produce build/js/index.js.")
-          subprocess.run(["node", "--check", str(built_js)], check=True)
-          pool = root / "pool"
-          pool.mkdir(exist_ok=True)
-          archive = pool / f"{plugin_id}@{version}.zip"
-          with ZipFile(archive, "w", ZIP_DEFLATED) as package:
-              package.write(plugin_dir / "manifest.json", "manifest.json")
-              package.write(built_js, "index.js")
-          with ZipFile(archive) as package:
-              if package.testzip() is not None:
-                  raise SystemExit("The generated ZIP failed its integrity check.")
-              if json.loads(package.read("manifest.json")) != manifest:
-                  raise SystemExit("The packaged manifest does not match the source manifest.")
-          data = archive.read_bytes()
-          index_path = root / "index.json"
-          index = json.loads(index_path.read_text(encoding="utf-8"))
-          plugin = index["plugins"][plugin_id]
-          plugin["description"] = manifest["description"]
-          plugin.setdefault("channels", {})["latest"] = version
-          plugin.setdefault("versions", {})[version] = {
-              "url": f"https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/{archive.name.replace('@', '%40')}",
-              "sha256": hashlib.sha256(data).hexdigest(),
-              "size": len(data),
-              "dependencies": manifest.get("dependencies", {})
-          }
-          index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-          PY
-      - name: Validate repository
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Validate index, checksums, manifests and prebuilt ZIPs
         run: python scripts/validate_repo.py
-      - name: Commit the package and index
+
+      - name: Confirm the five current JS packages are present
         run: |
-          VERSION="$(python -c 'import json; print(json.load(open("plugins/vc-follow/manifest.json"))["version"])')"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pool index.json
-          if ! git diff --cached --quiet; then
-            git commit -m "Publish VC Follow ${VERSION}"
-            git push origin main
-          fi
-      - name: Upload installable ZIP
+          test -s "pool/com.lifawaz.vc-follow@1.4.5.zip"
+          test -s "pool/com.lifawaz.pull@1.1.0.zip"
+          test -s "pool/com.viciouscal.dontcontrolme@1.0.5.zip"
+          test -s "pool/com.lifawaz.whoswatching@1.1.0.zip"
+          test -s "pool/com.lifawaz.fakedeafen@1.0.6.zip"
+
+      - name: Publish validated installable ZIP artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: vc-follow-install-zip
-          path: pool/com.lifawaz.vc-follow@*.zip
+          name: fawaz-js-plugin-packages
+          path: |
+            pool/com.lifawaz.vc-follow@1.4.5.zip
+            pool/com.lifawaz.pull@1.1.0.zip
+            pool/com.viciouscal.dontcontrolme@1.0.5.zip
+            pool/com.lifawaz.whoswatching@1.1.0.zip
+            pool/com.lifawaz.fakedeafen@1.0.6.zip
           if-no-files-found: error
           retention-days: 30

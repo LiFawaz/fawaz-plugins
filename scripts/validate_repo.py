@@ -4,12 +4,15 @@ from __future__ import annotations
 import hashlib, json, re, zipfile
 from pathlib import Path
 from urllib.parse import unquote
+
 ROOT = Path(__file__).resolve().parents[1]
 INDEX_PATH = ROOT / "index.json"
 LOCAL_PREFIX = "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
 def fail(message: str) -> None:
     raise SystemExit("ERROR: " + message)
+
 def main() -> None:
     try:
         index = json.loads(INDEX_PATH.read_text(encoding="utf-8"))
@@ -20,13 +23,15 @@ def main() -> None:
     plugins = index.get("plugins")
     expected_ids = {
         "com.lifawaz.vc-follow",
+        "com.lifawaz.pull",
         "com.viciouscal.dontcontrolme",
+        "com.lifawaz.whoswatching",
         "com.lifawaz.fakedeafen",
         "com.lifawaz.role-color-everywhere",
         "com.lifawaz.voice-message-downloader",
     }
     if not isinstance(plugins, dict) or set(plugins) != expected_ids:
-        fail("plugin IDs do not match the approved five-plugin set")
+        fail("plugin IDs do not match the approved seven-plugin set")
     names = [str(item.get("name", "")).lower() for item in plugins.values()]
     ids = [str(plugin_id).lower() for plugin_id in plugins]
     if any("hidden channels" in name for name in names) or any("hidden-channel" in item for item in ids):
@@ -59,7 +64,8 @@ def main() -> None:
             try:
                 with zipfile.ZipFile(package) as archive:
                     bad = archive.testzip()
-                    if bad: fail(plugin_id + "@" + version + ": corrupt ZIP entry " + bad)
+                    if bad:
+                        fail(plugin_id + "@" + version + ": corrupt ZIP entry " + bad)
                     manifest = json.loads(archive.read("manifest.json").decode("utf-8"))
             except SystemExit:
                 raise
@@ -71,5 +77,6 @@ def main() -> None:
                 fail(plugin_id + "@" + version + ": package manifest version does not match index")
             checked += 1
     print(f"OK: {len(plugins)} plugins, {checked} local ZIP packages validated.")
+
 if __name__ == "__main__":
     main()
