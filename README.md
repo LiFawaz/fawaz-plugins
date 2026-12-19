@@ -14,7 +14,7 @@ Source code: https://github.com/LiFawaz/fawaz-plugins
 
 | Plugin | Latest version |
 | --- | ---: |
-| FakeDeafen | 1.0.6 |
+| FakeDeafen | 1.0.7 |
 | Pull | 1.1.0 |
 | Role Color Everywhere | 1.1.7 |
 | VC Follow | 1.4.5 |
