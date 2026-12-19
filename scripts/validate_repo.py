@@ -75,7 +75,7 @@ def main() -> None:
             if manifest.get("id") != plugin_id:
                 fail(plugin_id + "@" + version + ": package manifest ID does not match index")
             if str(manifest.get("version")) != str(version):
-                fail(plugin_id + "@" + version + ": package manifest version does not match index")
+                fail(plugin_id + "@" + version + ": package manifest version " + repr(manifest.get("version")) + " does not match index")
             checked += 1
     print(f"OK: {len(plugins)} plugins, {checked} local ZIP packages validated.")
 
