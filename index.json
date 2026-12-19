@@ -319,6 +319,29 @@
           }
         }
       }
+    },
+    "com.lifawaz.videovoicemessage": {
+      "name": "Video Voice Message",
+      "description": "Video and voice message plugin.",
+      "author": "Li Fawaz",
+      "channels": {
+        "latest": "2.2.42"
+      },
+      "versions": {
+        "2.2.42": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.videovoicemessage%402.2.42.zip",
+          "sha256": "12dd077aac49557a18cee853d7fca576ffb40532125e1e9d4cd808422167d087",
+          "size": 33215,
+          "dependencies": {
+            "valenced.api": {
+              "version": ">=1 <2"
+            },
+            "discord": {
+              "version": "*"
+            }
+          }
+        }
+      }
     }
   }
 }

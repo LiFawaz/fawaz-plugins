@@ -30,23 +30,25 @@ jobs:
       - name: Validate index, checksums, manifests and prebuilt ZIPs
         run: python scripts/validate_repo.py
 
-      - name: Confirm the five current JS packages are present
+      - name: Confirm the six current packages are present
         run: |
           test -s "pool/com.lifawaz.vc-follow@1.4.5.zip"
           test -s "pool/com.lifawaz.pull@1.1.0.zip"
           test -s "pool/com.viciouscal.dontcontrolme@1.0.5.zip"
           test -s "pool/com.lifawaz.whoswatching@1.1.0.zip"
           test -s "pool/com.lifawaz.fakedeafen@1.0.6.zip"
+          test -s "pool/com.lifawaz.videovoicemessage@2.2.42.zip"
 
       - name: Publish validated installable ZIP artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: fawaz-js-plugin-packages
+          name: fawaz-plugin-packages
           path: |
             pool/com.lifawaz.vc-follow@1.4.5.zip
             pool/com.lifawaz.pull@1.1.0.zip
             pool/com.viciouscal.dontcontrolme@1.0.5.zip
             pool/com.lifawaz.whoswatching@1.1.0.zip
             pool/com.lifawaz.fakedeafen@1.0.6.zip
+            pool/com.lifawaz.videovoicemessage@2.2.42.zip
           if-no-files-found: error
           retention-days: 30

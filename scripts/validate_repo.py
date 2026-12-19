@@ -29,9 +29,10 @@ def main() -> None:
         "com.lifawaz.fakedeafen",
         "com.lifawaz.role-color-everywhere",
         "com.lifawaz.voice-message-downloader",
+        "com.lifawaz.videovoicemessage",
     }
     if not isinstance(plugins, dict) or set(plugins) != expected_ids:
-        fail("plugin IDs do not match the approved seven-plugin set")
+        fail("plugin IDs do not match the approved eight-plugin set")
     names = [str(item.get("name", "")).lower() for item in plugins.values()]
     ids = [str(plugin_id).lower() for plugin_id in plugins]
     if any("hidden channels" in name for name in names) or any("hidden-channel" in item for item in ids):
