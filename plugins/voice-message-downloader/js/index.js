@@ -8,6 +8,20 @@ const MAX_FILENAME_LENGTH = 140;
 
 const asError = error => error && typeof error.message === 'string' ? error.message : String(error);
 
+function showToast(key, text, unscopedRef) {
+  setTimeout(() => {
+    try {
+      const api = unscopedRef || (typeof valenced !== 'undefined' ? valenced : null);
+      const Toasts = api?.discord?.actions?.ToastActionCreators;
+      if (Toasts && typeof Toasts.open === 'function') {
+        Toasts.open(`VMD_${key}_${Date.now()}`, { text });
+      } else if (typeof alert === 'function') {
+        alert(text);
+      }
+    } catch (_e) {}
+  }, 0);
+}
+
 function voiceAttachment(message) {
   if (!message || typeof message.flags !== 'number' || !(message.flags & VOICE_FLAG)) return null;
   if (!Array.isArray(message.attachments) || message.attachments.length !== 1) return null;
@@ -74,7 +88,7 @@ function SettingsComponent({ api }) {
   const stored = Object.assign({}, DEFAULTS, api.jsonStorage.use() || {});
   const folderName = typeof stored.folderName === 'string' && stored.folderName
     ? stored.folderName
-    : 'Not selected — choose a folder before downloading';
+    : 'Not set';
   const Design = valenced.discord.design.Design;
   const h = valenced.react.React.createElement;
 
@@ -83,25 +97,19 @@ function SettingsComponent({ api }) {
       const name = await callNativeMethod(PLUGIN_ID + '.chooseFolder', []);
       if (!name) return;
       await api.jsonStorage.set({ folderName: name });
-      alert('Default save folder set to: ' + name + '\n\nVoice messages will now download directly into this folder.');
+      showToast('FOLDER', 'Folder set: ' + name);
     } catch (error) {
-      alert('Could not choose an Android folder:\n\n' + asError(error));
+      showToast('ERR', asError(error));
     }
   };
 
-  return h(Design.Stack, { spacing: 16 },
-    h(Design.TableRowGroup, { title: 'Default save folder (optional)' },
+  return h(Design.Stack, { spacing: 12 },
+    h(Design.TableRowGroup, { title: 'Save folder' },
       h(Design.TableRow, {
-        label: 'Choose or change folder',
+        label: 'Folder',
         subLabel: folderName,
         onPress: chooseFolder
       })
-    ),
-    h(Design.Text, { variant: 'text-sm/normal' },
-      'Choose a folder once. After that, Download Voice Message saves directly into this folder without opening another picker.'
-    ),
-    h(Design.Text, { variant: 'text-sm/normal' },
-      'The plugin creates a new audio file for each voice message. It does not replace existing files.'
     )
   );
 }
@@ -117,7 +125,7 @@ const options = plugin({
           return jsonStorage.set({ folderName });
         }
       })
-      .catch(error => pluginApi.reportError('Could not read the Android default folder: ' + asError(error)));
+      .catch(error => pluginApi.reportError('Could not read saved folder: ' + asError(error)));
 
     const getModules = unscoped.modules.finders.getModules;
     const withName = unscoped.modules.finders.filters.withName;
@@ -156,21 +164,21 @@ const options = plugin({
                   ]);
 
                   const filename = result && typeof result.filename === 'string' ? result.filename : suggestedName;
-                  alert('Voice message downloaded to your saved folder: ' + filename);
+                  showToast('SAVED', 'Saved ' + filename, unscoped);
                 } catch (error) {
                   const detail = asError(error);
                   pluginApi.reportError('Voice message download failed: ' + detail);
-                  alert('Could not save ' + suggestedName + '.\n\n' + detail);
+                  showToast('ERR', detail, unscoped);
                 }
               }
             })
           );
 
           if (!insertAction(tree, group, ActionSheet)) {
-            pluginApi.reportError('Voice message was detected, but the long-press action sheet could not be located.');
+            pluginApi.reportError('Could not locate long-press action sheet.');
           }
         } catch (error) {
-          pluginApi.reportError('Could not add voice message download action: ' + asError(error));
+          pluginApi.reportError('Could not add download action: ' + asError(error));
         }
 
         return tree;

@@ -78,14 +78,14 @@ jobs:
           import zipfile
           from pathlib import Path
 
-          archive = Path("build/dist/com.lifawaz.voice-message-downloader@1.0.8.zip")
+          archive = Path("build/dist/com.lifawaz.voice-message-downloader@1.0.9.zip")
           assert archive.is_file(), f"Missing build output: {archive}"
           with zipfile.ZipFile(archive) as package:
               assert package.testzip() is None, "Plugin ZIP integrity check failed"
               names = set(package.namelist())
               assert {"manifest.json", "index.js", "plugin.jar"} <= names, names
               manifest = json.loads(package.read("manifest.json"))
-              assert manifest["version"] == "1.0.8"
+              assert manifest["version"] == "1.0.9"
               assert manifest["dist"]["android"]["class"] == "com.lifawaz.voicemessagedownloader.VoiceMessageDownloader"
               native_jar = zipfile.ZipFile(package.open("plugin.jar"))
               assert "classes.dex" in native_jar.namelist(), native_jar.namelist()
@@ -102,7 +102,7 @@ jobs:
           from pathlib import Path
           
           plugin_id = "com.lifawaz.voice-message-downloader"
-          version = "1.0.8"
+          version = "1.0.9"
           archive = Path(f"build/dist/{plugin_id}@{version}.zip")
           pool = Path("pool")
           pool.mkdir(exist_ok=True)
@@ -116,24 +116,29 @@ jobs:
           manifest = json.loads(Path("plugins/voice-message-downloader/manifest.json").read_text(encoding="utf-8"))
           plugin["description"] = manifest["description"]
           plugin.setdefault("channels", {})["latest"] = version
-          plugin.setdefault("versions", {})[version] = {
+          plugin["versions"] = {
               "url": f"https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/{plugin_id}%40{version}.zip",
               "sha256": hashlib.sha256(data).hexdigest(),
               "size": len(data),
               "dependencies": manifest.get("dependencies", {})
           }
           index_path.write_text(json.dumps(index, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+          readme_path = Path("README.md")
+          readme = readme_path.read_text(encoding="utf-8")
+          readme = readme.replace("| Voice Message Downloader | 1.0.8 |", f"| Voice Message Downloader | {version} |")
+          readme_path.write_text(readme, encoding="utf-8")
           print(f"Prepared {destination} ({len(data)} bytes)")
           PY
 
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add pool/com.lifawaz.voice-message-downloader@1.0.8.zip index.json
-          git diff --cached --quiet || git commit -m "Publish Voice Message Downloader 1.0.8"
+          find pool -maxdepth 1 -type f -name "com.lifawaz.voice-message-downloader@*.zip" ! -name "com.lifawaz.voice-message-downloader@1.0.9.zip" -delete
+          git add -A pool/com.lifawaz.voice-message-downloader@*.zip index.json README.md
+          git diff --cached --quiet || git commit -m "Publish Voice Message Downloader 1.0.9"
           git push
 
       - uses: actions/upload-artifact@v4
         with:
-          name: voice-message-downloader-1.0.8
-          path: build/dist/com.lifawaz.voice-message-downloader@1.0.8.zip
+          name: voice-message-downloader-1.0.9
+          path: build/dist/com.lifawaz.voice-message-downloader@1.0.9.zip
           if-no-files-found: error

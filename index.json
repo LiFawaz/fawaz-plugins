@@ -11,45 +11,6 @@
         "latest": "1.4.5"
       },
       "versions": {
-        "1.0.23": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/valenced-vc-follow/main/pool/com.lifawaz.vc-follow%401.0.23.zip",
-          "sha256": "08061c69c2e582bbc46e242bc0369a65ec4cd16447108e7a8bef2a444e508a3b",
-          "size": 5521,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.3.9": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow@1.3.9.zip",
-          "sha256": "41692bfd6d8f92a9dcc67c7effc07c86347e9e1293e3a9d495b32c8b461b204b",
-          "size": 6262,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.4.0": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.0.zip",
-          "sha256": "912d504b20333b5b26d0c9a247765949f27881af370613238ac23e05dbce9401",
-          "size": 6699,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
         "1.4.5": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.5.zip",
           "sha256": "d17669e097d8d21444cad1c77c8b6dc29bf87fb23819df85e90d50ff5647f482",
@@ -96,97 +57,6 @@
         "latest": "1.0.8"
       },
       "versions": {
-        "1.0.1": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.1.zip",
-          "sha256": "e67f7998cb873850cc47c71a01ff7b6558c56b47b806bac349a471b3adb2889f",
-          "size": 2686,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.2": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.2.zip",
-          "sha256": "92044517d0771aa9a4f32ef8c9e480f78ce720dc86970456b610ae720384dc34",
-          "size": 2565,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.3": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.3.zip",
-          "sha256": "efbdcfb6a4fc9372cf059ce38db1f2ad1303b720e962b61e999e65b68e1b1a3e",
-          "size": 3261,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.4": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.4.zip",
-          "sha256": "e21e0b7bc4f22df2017b3c8ab2923232448c7d65e833f3de0ba347b79272981c",
-          "size": 4180,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.5": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.5.zip",
-          "sha256": "d55219d57445cc6d5a7810e475599455ac7a334df2870c63e50db4d43d065db6",
-          "size": 12338,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.6": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.6.zip",
-          "sha256": "903970814b933fe15d7f389c0b550e4ea0f71dbc519ca7ba91885b42d7d1a141",
-          "size": 23329,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
-        "1.0.7": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.7.zip",
-          "sha256": "e56586887c88d37af73908658851dd8204022ddc35261824b5a577e21b1bd780",
-          "size": 19725,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
         "1.0.8": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.8.zip",
           "sha256": "45da4b7954f44649db5169c0fefd58214de271ac6feae97eb1f6394696f7ff8b",
@@ -210,19 +80,6 @@
         "latest": "1.0.5"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.0.zip",
-          "sha256": "0f7e60690fdc931d4fdfe7825072053760d84b8f7db8e2934f1019388e2b1b6b",
-          "size": 3652,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
         "1.0.5": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.5.zip",
           "sha256": "ac0e1a96320f965f1f97b05f708a7cf2d6a91ba61e0e5f374d3283d4516ec57e",
@@ -246,19 +103,6 @@
         "latest": "1.0.6"
       },
       "versions": {
-        "1.0.0": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.0.zip",
-          "sha256": "d493efe79064327b63272c9c0b736b27e8ac94a48a8992711edc5e6de7a4913d",
-          "size": 3462,
-          "dependencies": {
-            "valenced.api": {
-              "version": ">=1 <2"
-            },
-            "discord": {
-              "version": "*"
-            }
-          }
-        },
         "1.0.6": {
           "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.6.zip",
           "sha256": "4f61f4fb42f785479946b089b1b8654ecd6571d55fdd1017fc544aff48e33190",

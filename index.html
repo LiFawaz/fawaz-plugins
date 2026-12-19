@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Li Fawaz's Plugins — Valenced Plugin Repository</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            blurple: '#5865F2',
+            surface: '#11131a',
+            card: '#161922',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #0b0d12;
+      background-image:
+        radial-gradient(ellipse 70% 45% at 50% -10%, rgba(88, 101, 242, 0.22), transparent 65%),
+        radial-gradient(ellipse 40% 35% at 88% 18%, rgba(56, 189, 248, 0.08), transparent 60%);
+      color: #f2f3f5;
+      min-height: 100vh;
+    }
+    .glass-card {
+      background: rgba(20, 23, 33, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+    }
+    .glass-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(88, 101, 242, 0.45);
+      background: rgba(24, 28, 40, 0.9);
+    }
+    .badge-pill {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blurple/40 selection:text-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10">
+    <!-- Top Nav -->
+    <header class="flex items-center justify-between gap-4 mb-10">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-blurple/20 border border-blurple/40 flex items-center justify-center shrink-0">
+          <svg class="w-5 h-5 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+            <path d="M2 17l10 5 10-5"/>
+            <path d="M2 12l10 5 10-5"/>
+          </svg>
+        </div>
+        <div class="truncate">
+          <p class="font-bold text-base leading-tight text-white truncate">Li Fawaz's Plugins</p>
+          <p class="text-xs text-slate-400 truncate">Valenced Android Repository</p>
+        </div>
+      </div>
+      <nav class="flex items-center gap-2 shrink-0">
+        <a href="https://github.com/LiFawaz/fawaz-plugins" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl text-xs font-semibold badge-pill text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap">
+          GitHub
+        </a>
+        <a href="https://github.com/LiFawaz/fawaz-plugins/issues" target="_blank" rel="noopener noreferrer"
+           class="px-3.5 py-2 rounded-xl text-xs font-semibold badge-pill text-slate-200 hover:bg-white/10 hover:text-white transition whitespace-nowrap hidden sm:inline-flex">
+          Report Bug
+        </a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="text-center max-w-2xl mx-auto mb-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium badge-pill text-indigo-300 mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+        <span id="pluginCountBadge">8 plugins available</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+        Li Fawaz's Plugins
+      </h1>
+      <p class="text-sm sm:text-base text-slate-400 leading-relaxed mb-6">
+        Found a bug or want to suggest a feature? Report it on GitHub. Add the repository URL below directly in Valenced to install and stay updated.
+      </p>
+
+      <!-- Repo URL Copy Box -->
+      <div class="glass-card rounded-2xl p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 text-left max-w-xl mx-auto">
+        <div class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-black/35 border border-white/5 overflow-x-auto">
+          <code id="repoUrlText" class="font-mono text-xs sm:text-sm text-indigo-200 whitespace-nowrap">https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/index.json</code>
+        </div>
+        <button id="copyRepoBtn" type="button"
+                class="px-4 py-2.5 rounded-xl bg-blurple hover:bg-indigo-500 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span id="copyRepoLabel">Copy URL</span>
+        </button>
+      </div>
+      <div class="mt-3 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs text-slate-400">
+        <a href="https://github.com/LiFawaz/fawaz-plugins" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline underline-offset-4 transition">Source Code</a>
+        <span aria-hidden="true">•</span>
+        <a href="https://github.com/LiFawaz/videotovoice" target="_blank" rel="noopener noreferrer" class="hover:text-indigo-300 underline underline-offset-4 transition">Video to Voice Repo</a>
+      </div>
+    </section>
+
+    <!-- Search & Filter Controls -->
+    <section class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+      <div class="relative flex-1 sm:max-w-sm">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="search" placeholder="Search plugins..."
+               class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blurple/70 focus:bg-white/[0.07] transition" />
+      </div>
+      <div id="categoryTabs" class="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <button type="button" data-cat="All" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer bg-blurple text-white">All</button>
+        <button type="button" data-cat="Voice" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer badge-pill text-slate-300 hover:text-white">Voice</button>
+        <button type="button" data-cat="Media" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer badge-pill text-slate-300 hover:text-white">Media</button>
+        <button type="button" data-cat="Utility" class="cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer badge-pill text-slate-300 hover:text-white">Utility</button>
+      </div>
+    </section>
+
+    <!-- Plugin Grid -->
+    <main id="pluginGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-14"></main>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-14 glass-card rounded-2xl mb-14">
+      <p class="text-slate-300 font-semibold mb-1">No matching plugins found</p>
+      <p class="text-xs text-slate-500">Try a different keyword or switch back to All.</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 pt-6 text-center text-xs text-slate-400 space-y-2">
+      <p>Have an idea for a new plugin or something you'd love to see ported? Reach out on <a href="https://github.com/LiFawaz/fawaz-plugins/issues" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:underline">GitHub</a>.</p>
+      <p class="text-slate-500">Made by Li Fawaz for Valenced</p>
+    </footer>
+  </div>
+
+  <!-- Plugin Detail Modal -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="w-full max-w-lg rounded-2xl bg-[#131620] border border-white/15 shadow-2xl overflow-hidden">
+      <div class="p-5 border-b border-white/10 flex items-start justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap mb-1">
+            <h2 id="modalTitle" class="text-lg font-bold text-white"></h2>
+            <span id="modalVersion" class="px-2 py-0.5 rounded-md text-[11px] font-mono bg-blurple/20 text-indigo-200 border border-blurple/30"></span>
+          </div>
+          <p id="modalId" class="text-xs font-mono text-slate-400 break-all"></p>
+        </div>
+        <button id="closeModalBtn" type="button" aria-label="Close"
+                class="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white flex items-center justify-center shrink-0 cursor-pointer transition">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="modalDesc" class="text-sm text-slate-300 leading-relaxed"></p>
+        <div>
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Highlights</p>
+          <ul id="modalFeatures" class="space-y-1.5 text-sm text-slate-300 list-disc pl-5"></ul>
+        </div>
+        <div class="pt-2 flex flex-col sm:flex-row gap-2">
+          <a id="modalDownload" href="https://github.com/LiFawaz/fawaz-plugins" target="_blank" rel="noopener noreferrer"
+             class="flex-1 px-4 py-2.5 rounded-xl bg-blurple hover:bg-indigo-500 text-white text-sm font-semibold text-center transition">
+            Download / View
+          </a>
+          <button id="modalCopyIdBtn" type="button"
+                  class="px-4 py-2.5 rounded-xl badge-pill hover:bg-white/10 text-slate-200 text-sm font-semibold transition cursor-pointer">
+            Copy ID
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-[#1d2230] border border-white/15 text-xs font-semibold text-white shadow-xl opacity-0 pointer-events-none transition-opacity duration-200">
+    Copied!
+  </div>
+
+  <script>
+    const PLUGINS = [
+      {
+        id: 'com.lifawaz.videovoicemessage',
+        name: 'Send videos as voice messages',
+        version: '2.2.41',
+        category: 'Media',
+        author: 'Li Fawaz',
+        short: 'Converts videos and audio files natively on Android into real OGG/Opus Discord voice messages with a live waveform.',
+        features: [
+          'Native Android MediaExtractor/MediaCodec/MediaMuxer OGG/Opus encoding',
+          'Live conversion progress modal with cancel + audio preview & seek bar',
+          'Chat bar button (compatible with ChatButtons) and /videovoicemessage command',
+          'VC text chat detection and liquid-glass settings toggles'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.videovoicemessage%402.2.41.zip',
+        cta: 'Download ZIP',
+        icon: 'M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z M19 10v2a7 7 0 0 1-14 0v-2 M12 19v4 M8 23h8'
+      },
+      {
+        id: 'com.lifawaz.vc-follow',
+        name: 'VC Follow',
+        version: '1.4.5',
+        category: 'Voice',
+        author: 'Li Fawaz',
+        short: 'Follow a user across any server or DM call, wait for full VCs, and stay protected from kicks or moves.',
+        features: [
+          'Cross-server VC tracking with full-VC waiting',
+          'Anti-disconnect and anti-move scoped strictly to your local account',
+          'Stays cleanly paused when you manually disconnect (foreground & background)',
+          'Profile ... menu toggle plus /vcf and /unvcf commands'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.vc-follow%401.4.5.zip',
+        cta: 'Download ZIP',
+        icon: 'M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M8.5 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M17 11l2 2 4-4'
+      },
+      {
+        id: 'com.lifawaz.pull',
+        name: 'Pull',
+        version: '1.1.0',
+        category: 'Voice',
+        author: 'Li Fawaz',
+        short: 'Pull multiple users into your VC in parallel and keep them pulled when you switch voice channels.',
+        features: [
+          'Parallel multi-user RestAPI.patch VC pulling',
+          'Automatic full-VC waiting and 403/400 per-channel permission skip',
+          'Profile ... menu ("Pull this user" / "Unpull this user")',
+          'Built-in /pull and /unpull slash commands'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.pull%401.1.0.zip',
+        cta: 'Download ZIP',
+        icon: 'M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2 M8.5 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M20 8v6 M23 11h-6'
+      },
+      {
+        id: 'com.viciouscal.dontcontrolme',
+        name: 'DontControlMe',
+        version: '1.0.5',
+        category: 'Voice',
+        author: 'Li Fawaz',
+        short: 'Automatically reconnects if disconnected, pulls you back if moved, and clears server mute/deafen.',
+        features: [
+          'Anti-disconnect and anti-move protection in VCs',
+          'Attempts to remove server mute and server deafen',
+          'Yields automatically whenever VC Follow is moving you'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.viciouscal.dontcontrolme%401.0.5.zip',
+        cta: 'Download ZIP',
+        icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z'
+      },
+      {
+        id: 'com.lifawaz.whoswatching',
+        name: 'WhosWatching',
+        version: '1.1.0',
+        category: 'Voice',
+        author: 'Li Fawaz',
+        short: 'Shows a compact overlapping avatar pill in VC for everyone currently watching your stream or screenshare.',
+        features: [
+          'Live overlapping viewer avatar pill inside VC',
+          'Tap the pill to view the full list of watchers',
+          'Jump straight to any viewer profile from the list'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.whoswatching%401.1.0.zip',
+        cta: 'Download ZIP',
+        icon: 'M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'
+      },
+      {
+        id: 'com.lifawaz.fakedeafen',
+        name: 'FakeDeafen',
+        version: '1.0.6',
+        category: 'Voice',
+        author: 'Li Fawaz',
+        short: 'Adds a compact headphones button in the VC control bar to fake deafen and mute while still hearing everyone.',
+        features: [
+          'Clean toggle button placed between Video and Mute in the VC bar',
+          'Appears muted and deafened to others while audio stays active locally'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.6.zip',
+        cta: 'Download ZIP',
+        icon: 'M3 18v-6a9 9 0 0 1 18 0v6 M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3z M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z'
+      },
+      {
+        id: 'com.lifawaz.voice-message-downloader',
+        name: 'Voice Message Downloader',
+        version: '1.0.9',
+        category: 'Media',
+        author: 'Li Fawaz',
+        short: 'Existing repository plugin for downloading Discord voice messages.',
+        features: [
+          'Included directly in the fawaz-plugins repository index',
+          'Install or check latest version via Valenced repository sync'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.voice-message-downloader%401.0.9.zip',
+        cta: 'Download ZIP',
+        icon: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4 M7 10l5 5 5-5 M12 15V3'
+      },
+      {
+        id: 'com.lifawaz.role-color-everywhere',
+        name: 'Role Color Everywhere',
+        version: '1.1.7',
+        category: 'Utility',
+        author: 'Li Fawaz',
+        short: 'Existing repository plugin that displays role colors across Discord UI surfaces.',
+        features: [
+          'Included directly in the fawaz-plugins repository index',
+          'Install or check latest version via Valenced repository sync'
+        ],
+        url: 'https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.role-color-everywhere%401.1.7.zip',
+        cta: 'Download ZIP',
+        icon: 'M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z'
+      }
+    ];
+
+    let activeCategory = 'All';
+    let searchTerm = '';
+    let selectedPlugin = null;
+    let toastTimer = null;
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0');
+      }, 1800);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      } catch (_e) {
+        showToast('Could not copy');
+      }
+    }
+
+    function makeIconSvg(pathData) {
+      const paths = pathData.split(' M').map((seg, i) => (i === 0 ? seg : 'M' + seg));
+      return '<svg class="w-5 h-5 text-indigo-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
+        paths.map(d => '<path d="' + d + '"></path>').join('') +
+        '</svg>';
+    }
+
+    function renderPlugins() {
+      const grid = document.getElementById('pluginGrid');
+      const empty = document.getElementById('emptyState');
+      const countBadge = document.getElementById('pluginCountBadge');
+      const q = searchTerm.trim().toLowerCase();
+
+      const filtered = PLUGINS.filter(p => {
+        const matchCat = activeCategory === 'All' || p.category === activeCategory;
+        const matchQuery = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.id.toLowerCase().includes(q);
+        return matchCat && matchQuery;
+      });
+
+      countBadge.textContent = filtered.length === PLUGINS.length
+        ? `${PLUGINS.length} plugins available`
+        : `${filtered.length} of ${PLUGINS.length} plugins`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(p => `
+        <article data-plugin-id="${p.id}" class="plugin-card glass-card rounded-2xl p-5 flex flex-col justify-between cursor-pointer">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3.5">
+              <div class="w-10 h-10 rounded-xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
+                ${makeIconSvg(p.icon)}
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-blurple/15 text-indigo-200 border border-blurple/30 shrink-0">${p.version}</span>
+            </div>
+            <h3 class="text-base font-bold text-white leading-snug mb-1.5">${p.name}</h3>
+            <p class="text-xs sm:text-[13px] text-slate-400 leading-relaxed mb-4">${p.short}</p>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-3 border-t border-white/[0.07]">
+            <span class="px-2.5 py-0.5 rounded-md text-[11px] font-medium badge-pill text-slate-300">${p.category}</span>
+            <span class="text-xs font-semibold text-indigo-300">Details →</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(id) {
+      const p = PLUGINS.find(item => item.id === id);
+      if (!p) return;
+      selectedPlugin = p;
+      document.getElementById('modalTitle').textContent = p.name;
+      document.getElementById('modalVersion').textContent = p.version;
+      document.getElementById('modalId').textContent = p.id;
+      document.getElementById('modalDesc').textContent = p.short;
+      document.getElementById('modalFeatures').innerHTML = p.features.map(f => `<li>${f}</li>`).join('');
+      const dl = document.getElementById('modalDownload');
+      dl.href = p.url;
+      dl.textContent = p.cta;
+      const modal = document.getElementById('detailModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('detailModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('copyRepoBtn').addEventListener('click', () => {
+      const url = document.getElementById('repoUrlText').textContent.trim();
+      copyText(url, 'Repository URL copied!');
+      const lbl = document.getElementById('copyRepoLabel');
+      lbl.textContent = 'Copied!';
+      setTimeout(() => { lbl.textContent = 'Copy URL'; }, 1500);
+    });
+
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchTerm = e.target.value || '';
+      renderPlugins();
+    });
+
+    document.getElementById('categoryTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      activeCategory = btn.getAttribute('data-cat') || 'All';
+      document.querySelectorAll('.cat-btn').forEach(b => {
+        const active = b.getAttribute('data-cat') === activeCategory;
+        b.className = 'cat-btn px-3.5 py-2 rounded-xl text-xs font-semibold transition cursor-pointer ' +
+          (active ? 'bg-blurple text-white' : 'badge-pill text-slate-300 hover:text-white');
+      });
+      renderPlugins();
+    });
+
+    document.getElementById('pluginGrid').addEventListener('click', (e) => {
+      const card = e.target.closest('.plugin-card');
+      if (!card) return;
+      openModal(card.getAttribute('data-plugin-id'));
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') closeModal();
+    });
+    document.getElementById('modalCopyIdBtn').addEventListener('click', () => {
+      if (selectedPlugin) copyText(selectedPlugin.id, 'Plugin ID copied!');
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    renderPlugins();
+  </script>
+</body>
+</html>

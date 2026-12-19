@@ -1,21 +1,24 @@
 # Fawaz Plugins
 
-A few Valenced plugins I've put together.
+Valenced plugins by Li Fawaz.
 
-## Install
+## Repository
 
-Add this repo in Valenced:
+Add this URL in Valenced:
 
-`https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/index.json`
+`https://lifawaz.github.io/fawaz-plugins/index.json`
 
-After that, open the plugin browser and install what you need.
+Source code: https://github.com/LiFawaz/fawaz-plugins
 
 ## Plugins
 
-| Plugin | Version | What it does |
-| --- | --- | --- |
-| VC Follow | 1.4.0 | Follows a user across voice channels and DM calls |
-| DontControlMe | 1.0.0 | Reconnects and restores voice state after moves or disconnects |
-| FakeDeafen | 1.0.0 | Adds a control to fake mute and deafen while keeping local audio |
-| Role Color Everywhere | 1.1.7 | Uses role colors for mentions, typing names and voice users |
-| Voice Message Downloader | 1.0.8 | Saves voice messages using Android Files |
+| Plugin | Latest version |
+| --- | ---: |
+| FakeDeafen | 1.0.6 |
+| Pull | 1.1.0 |
+| Role Color Everywhere | 1.1.7 |
+| VC Follow | 1.4.5 |
+| Video Voice Message | 2.2.41 |
+| Voice Message Downloader | 1.0.8 |
+| WhosWatching | 1.1.0 |
+| DontControlMe | 1.0.5 |
