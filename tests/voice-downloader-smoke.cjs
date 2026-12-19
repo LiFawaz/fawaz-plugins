@@ -17,7 +17,9 @@ assert.equal(manifest.dist.android.path, 'plugin.jar');
 assert.equal(manifest.dist.android.class, 'com.lifawaz.voicemessagedownloader.VoiceMessageDownloader');
 
 assert.match(js, /saveToFolder/);
-assert.match(js, /Choose or change folder/);
+assert.match(js, /Save folder/);
+assert.match(js, /label: 'Folder'/);
+assert.match(js, /Not set/);
 assert.match(js, /\.chooseFolder/);
 assert.match(kotlin, /Intent\.ACTION_OPEN_DOCUMENT_TREE/);
 assert.match(kotlin, /takePersistableUriPermission/);
@@ -30,6 +32,7 @@ assert.match(kotlin, /MAX_AUDIO_BYTES/);
 assert.doesNotMatch(js, /saveWithPicker|Create new file|Choose existing file|DocumentsDirPath|CacheDirPath|FileModule|ReactNativeClipboard|lastSavedPath/);
 assert.doesNotMatch(kotlin, /WRITE_EXTERNAL_STORAGE/);
 
-assert.match(js, /Choose a folder once/);
+assert.match(js, /showToast\(/);
+assert.match(js, /Download Voice Message/);
 assert.doesNotMatch(kotlin, /saveWithPicker|chooseDestination|ACTION_CREATE_DOCUMENT|ACTION_OPEN_DOCUMENT\)/);
 console.log('PASS: one-time folder selection, direct auto-save, persistent SAF grant, Android context resolution, and native file creation contracts.');
