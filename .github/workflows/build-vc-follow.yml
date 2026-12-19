@@ -37,7 +37,7 @@ jobs:
           test -s "pool/com.viciouscal.dontcontrolme@1.0.5.zip"
           test -s "pool/com.lifawaz.whoswatching@1.1.0.zip"
           test -s "pool/com.lifawaz.fakedeafen@1.0.6.zip"
-          test -s "pool/com.lifawaz.videovoicemessage@2.2.42.zip"
+          test -s "pool/com.lifawaz.videovoicemessage@2.2.41.zip"
 
       - name: Publish validated installable ZIP artifacts
         uses: actions/upload-artifact@v4
@@ -49,6 +49,6 @@ jobs:
             pool/com.viciouscal.dontcontrolme@1.0.5.zip
             pool/com.lifawaz.whoswatching@1.1.0.zip
             pool/com.lifawaz.fakedeafen@1.0.6.zip
-            pool/com.lifawaz.videovoicemessage@2.2.42.zip
+            pool/com.lifawaz.videovoicemessage@2.2.41.zip
           if-no-files-found: error
           retention-days: 30
