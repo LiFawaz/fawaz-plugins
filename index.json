@@ -100,13 +100,13 @@
       "description": "Compact headphones button in the VC bar (between Video & Mute) to fake deafen & mute while still hearing everything.",
       "author": "Li Fawaz (https://github.com/LiFawaz)",
       "channels": {
-        "latest": "1.0.6"
+        "latest": "1.0.7"
       },
       "versions": {
-        "1.0.6": {
-          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.6.zip",
-          "sha256": "4f61f4fb42f785479946b089b1b8654ecd6571d55fdd1017fc544aff48e33190",
-          "size": 3482,
+        "1.0.7": {
+          "url": "https://raw.githubusercontent.com/LiFawaz/fawaz-plugins/main/pool/com.lifawaz.fakedeafen%401.0.7.zip",
+          "sha256": "567c2ff116dba0fdf28cf70bf4147d810d3ada14881f8f8fc5b1aea165d47ec0",
+          "size": 16935,
           "dependencies": {
             "valenced.api": {
               "version": ">=1 <2"
